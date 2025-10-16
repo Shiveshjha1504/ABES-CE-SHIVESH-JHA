@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial Website</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .table-container {
+      overflow-x: auto; 
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 15px;
+      text-align: center;
+    }
+
+    th {
+      background: #333;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+   
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead tr {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        background: #fff;
+        padding: 10px;
+      }
+
+      td {
+        text-align: left;
+        padding-left: 50%;
+        position: relative;
+      }
+
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        font-weight: bold;
+        color: #333;
+      }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Tutorial Website</h1>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Content</th>
+          <th>Quiz</th>
+          <th>Exercises</th>
+          <th>Book Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Content">Topic 1</td>
+          <td data-label="Quiz">3 Quizzes of 10 questions each</td>
+          <td data-label="Exercises">Program 1</td>
+          <td data-label="Book Reference">5 References</td>
+        </tr>
+        <tr>
+          <td data-label="Content">Topic 2</td>
+          <td data-label="Quiz">2 Quizzes of 10 questions each</td>
+          <td data-label="Exercises">Program 2</td>
+          <td data-label="Book Reference">3 References</td>
+        </tr>
+        <tr>
+          <td data-label="Content">Topic 3</td>
+          <td data-label="Quiz">1 Quiz of 10 questions</td>
+          <td data-label="Exercises">Program 3</td>
+          <td data-label="Book Reference">2 References</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+     <img src='https://th.bing.com/th/id/OIP.uusOJgxDjzoXmICel-uMXgHaHa?w=178&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7' height = 200px >
+      <img src='https://static.vecteezy.com/system/resources/previews/009/152/744/large_2x/hml-triangle-letter-logo-design-with-triangle-shape-hml-triangle-logo-design-monogram-hml-triangle-logo-template-with-red-color-hml-triangular-logo-simple-elegant-and-luxurious-logo-vector.jpg' height = 200px >
+       <img src='https://tse2.mm.bing.net/th/id/OIP.FBh0DwX1tgqLv70DfBuCgQHaHa?pid=ImgDet&w=178&h=178&c=7&dpr=1.5&o=7&rm=3' height = 200px >
+        <img src='https://tse3.mm.bing.net/th/id/OIP.fCU10vvow_VD-vDnjdtuYAHaHa?pid=ImgDet&w=178&h=178&c=7&dpr=1.5&o=7&rm=3' height = 200px >
+         <img src='https://th.bing.com/th/id/OIP.iQvrqP7EGBahqPrztpObkQHaHa?w=202&h=202&c=7&r=0&o=5&dpr=1.5&pid=1.7' height = 200px >
+    
+  </footer>
+
+</body>
+</html>

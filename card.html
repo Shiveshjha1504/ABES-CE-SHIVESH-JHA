@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter & Cards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f3f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 20px;
+      height: 100vh;
+      margin: 0;
+      color: #af4c9d;
+      flex-direction:initial;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 350px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 80px;
+      
+    }
+
+    .content {
+      flex: 1;
+      text-align: center;
+    }
+
+    .count {
+      font-size: 48px;
+      margin: 15px 0;
+    }
+
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      
+    }
+
+    .plus {
+      background-color: #af4c9d;
+      color: white;
+    }
+
+    .minus {
+      background-color: #e4f436;
+      color: black;
+    }
+
+    .message {
+      margin-top: 8px;
+      font-size: 14px;
+      color: red;
+      height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <img src="https://img.freepik.com/premium-vector/counter-icon-logo-vector-design-template_827767-3539.jpg">
+    </div>
+    <div class="content">
+      <h1>COUNTER</h1>
+      <div class="count" id="counter">0</div>
+      <button class="minus" onclick="decrease()">-</button>
+      <button class="plus" onclick="increase()">+</button>
+      <div class="message" id="message"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="logo">
+      <img id="hideImg" src="https://i.pinimg.com/736x/f7/d6/0c/f7d60cff97914539f9e9a2f5c6fb05a1.jpg" width="80">
+    </div>
+    <div class="content">
+      <h1>HIDE IMAGE</h1>
+      <button onclick="toggleImage()">Hide / Show</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="logo">
+      <img id="changeImg" src="https://i.pinimg.com/736x/0f/cf/ce/0fcfceee7222d9c7695f6e9c9d06c8a3.jpg" width="80">
+    </div>
+    <div class="content">
+      <h1>CHANGE IMAGE</h1>
+      <button onclick="changeImage()">Change</button>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+    const counterEl = document.getElementById("counter");
+    const messageEl = document.getElementById("message");
+
+    function updateCounter() {
+      counterEl.innerText = count;
+    }
+
+    function increase() {
+      if (count < 10) {
+        count++;
+        messageEl.innerText = "";
+        updateCounter();
+      } else {
+        messageEl.innerText = "Max value reached!";
+      }
+    }
+
+    function decrease() {
+      if (count > 0) {
+        count--;
+        messageEl.innerText = "";
+        updateCounter();
+      } else {
+        messageEl.innerText = "Min value is 0!";
+      }
+    }
+
+    function toggleImage() {
+      const img = document.getElementById("hideImg");
+      img.style.display = img.style.display === "none" ? "block" : "none";
+    }
+
+    let toggle = true;
+    function changeImage() {
+      const img = document.getElementById("changeImg");
+      if (toggle) {
+        img.src = "https://i.pinimg.com/736x/9d/9c/60/9d9c605fa148a8fadbde77cfb1752b9b.jpg";
+      } else {
+        img.src = "https://i.pinimg.com/736x/0f/cf/ce/0fcfceee7222d9c7695f6e9c9d06c8a3.jpg";
+      }
+      toggle = !toggle;
+    }
+  </script>
+</body>
+</html>
